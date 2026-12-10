@@ -57,7 +57,7 @@
     "breadc": "1.0.0-beta.23",
     "cloakbrowser": "0.8.0",
     "croner": "11.1.0",
-    "drizzle-orm": "0.45.2",
+    "drizzle-orm": "0.45.4",
     "drizzle-sqlite": "^0.1.0",
     "feed": "6.0.0",
     "flomise": "0.0.6",
@@ -68,7 +68,7 @@
     "zod": "4.6.5"
   },
   "devDependencies": {
-    "drizzle-kit": "0.31.10"
+    "drizzle-kit": "0.31.11"
   },
   "engines": {
     "node": ">=v24.0.0"
