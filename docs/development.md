@@ -51,7 +51,14 @@ Web 和独立 Server 的生产入口都可省略 `start`，用 `start --help` �
 
 ## 环境变量
 
-Web 开发配置和生产启动器依次读取 `apps/web/.env`、根 `.env`，已有进程环境变量优先。独立 Server 使用 `dotenv/config`，默认从启动工作目录读取 `.env`。数据库导入即连接并迁移，因此配置必须在导入之前生效。
+环境变量通过 Node.js 原生 `process.loadEnvFile()` 加载：
+
+- Web 开发配置和生产启动器依次读取 `apps/web/.env`、根 `.env`，路径相对入口文件定位，不受启动工作目录影响。
+- 独立 Server CLI 和 Drizzle 配置读取启动工作目录下的 `.env`。
+
+已有进程环境变量（包括空字符串）优先，多个文件中先加载的值优先。缺失文件（`ENOENT`）跳过，其他读取错误抛出。加载在日志初始化和业务模块导入前完成；数据库导入即连接并迁移。
+
+`.env` 使用 `KEY=value` 语法，不展开 `${VAR}`，不支持 `DOTENV_CONFIG_*` 配置。文件中的 `NODE_OPTIONS` 不会重新配置当前 Node.js 进程。
 
 本地 `.env` 最小示例（路径替换为自己的绝对路径，父目录需已存在）：
 

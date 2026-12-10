@@ -1,17 +1,17 @@
-import { config } from 'dotenv';
+import { loadEnvFile } from 'node:process';
 import { fileURLToPath, URL } from 'node:url';
 import { defineConfig } from 'vite';
 import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
-config({
-  path: [
-    fileURLToPath(new URL('./.env', import.meta.url)),
-    fileURLToPath(new URL('../../.env', import.meta.url))
-  ],
-  quiet: true
-});
+for (const path of [new URL('./.env', import.meta.url), new URL('../../.env', import.meta.url)]) {
+  try {
+    loadEnvFile(path);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+  }
+}
 
 export default defineConfig({
   plugins: [

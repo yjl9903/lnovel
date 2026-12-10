@@ -1,4 +1,4 @@
-import 'dotenv/config';
+import { loadEnvFile } from 'node:process';
 
 import { z } from 'zod';
 import { breadc } from 'breadc';
@@ -11,6 +11,12 @@ import {
   installProcessHandlers,
   shutdownLogging
 } from './logging';
+
+try {
+  loadEnvFile();
+} catch (error) {
+  if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+}
 
 initializeLogging({ serviceName: 'lnovel-server' });
 installProcessHandlers();

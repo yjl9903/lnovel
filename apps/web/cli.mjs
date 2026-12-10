@@ -1,6 +1,6 @@
 import { fileURLToPath } from 'node:url';
+import { loadEnvFile } from 'node:process';
 
-import { config } from 'dotenv';
 import { serve } from '@hono/node-server';
 import { breadc, InputError } from 'breadc';
 
@@ -13,13 +13,13 @@ import {
 
 import manifest from './package.json' with { type: 'json' };
 
-config({
-  path: [
-    fileURLToPath(new URL('./.env', import.meta.url)),
-    fileURLToPath(new URL('../../.env', import.meta.url))
-  ],
-  quiet: true
-});
+for (const path of [new URL('./.env', import.meta.url), new URL('../../.env', import.meta.url)]) {
+  try {
+    loadEnvFile(path);
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+}
 
 const cli = breadc('lnovel-web', { description: manifest.description, version: manifest.version });
 cli

@@ -13,6 +13,7 @@
 | `apps/web/test/top.test.ts`                   | Query hydration、SSR 失败重试、实例隔离和响应解析                                                 | mock API 获取边界                                              |
 | `apps/web/test/novel.test.ts`                 | 详情 Query 恢复与隔离、ID/响应校验、404 不重试、简介纯文本转换、日期和 SEO                        | mock API 获取边界                                              |
 | `apps/web/test/server.test.ts`                | 经网关访问真实 Server 的状态、正文、ETag、缓存语义与新 API 请求日志关联                           | 临时 SQLite，仅调用不触发抓取的路由                            |
+| `apps/web/test/env.test.ts`                 | 各启动入口与工具配置的 env 路径、优先级、空值及文件读取错误                                      | 临时目录与子进程；CLI 仅查看帮助                              |
 | `apps/web/test/production.test.ts`            | 客户端依赖隔离、生产首页/详情 SSR、站内入口、静态资源、SEO、404、下架/空态与并发请求              | 子进程运行构建产物，loader 用固定 API 替身替换 Server          |
 | `apps/web/test/volume-epub.test.ts`           | EPUB ZIP、目录与阅读顺序、内部引用、XHTML 清理、元数据、图片格式及失败取消                        | 本地 JSON/图片 fixture、受控 fetch 和 AVIF 转换替身            |
 | `apps/web/test/volume-download.test.tsx`      | 点击后生成、任务排重、Sonner toast 更新/取消/重试/清理、页面切换、迟到结果与 URL 回收             | jsdom、React act，替换生成边界                                 |

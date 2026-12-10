@@ -74,9 +74,6 @@ importers:
       croner:
         specifier: 10.0.1
         version: 10.0.1
-      dotenv:
-        specifier: 17.4.2
-        version: 17.4.2
       drizzle-orm:
         specifier: 0.45.2
         version: 0.45.2(@opentelemetry/api@1.9.1)
@@ -165,9 +162,6 @@ importers:
       clsx:
         specifier: 2.1.1
         version: 2.1.1
-      dotenv:
-        specifier: 17.4.2
-        version: 17.4.2
       hono:
         specifier: 4.13.7
         version: 4.13.7
