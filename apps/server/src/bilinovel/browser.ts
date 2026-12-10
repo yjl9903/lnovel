@@ -43,7 +43,6 @@ const GOTO_TIMEOUT = 60 * 1000;
 const PAGE_CLOSE_TIMEOUT = 2 * 1000;
 const DEFAULT_RATE_LIMIT_DELAY = 5 * 60 * 1000;
 const SCRAPELESS_INSUFFICIENT_BALANCE_COOLDOWN = 60 * 60 * 1000;
-const LOCAL_BROWSER_VIEWPORT = { width: 1920, height: 947 };
 const LOCAL_BROWSER_TIMEZONE = 'Asia/Shanghai';
 const LOCAL_BROWSER_LOCALE = 'zh-CN';
 
@@ -138,7 +137,6 @@ const launchLocalBrowser = async (): Promise<LocalBrowser> => {
   const context = await launchPersistentContext({
     userDataDir,
     headless: process.env.CLOAKBROWSER_HEADLESS === 'false' ? false : true,
-    viewport: LOCAL_BROWSER_VIEWPORT,
     timezone: LOCAL_BROWSER_TIMEZONE,
     locale: LOCAL_BROWSER_LOCALE,
     humanize: true,
@@ -149,7 +147,7 @@ const launchLocalBrowser = async (): Promise<LocalBrowser> => {
       scroll_pause_fast: [100, 200],
       scroll_pause_slow: [250, 600]
     },
-    args: ['--no-sandbox', '--disable-setuid-sandbox']
+    args: ['--no-sandbox', '--disable-setuid-sandbox', '--window-size=1920,947']
   });
 
   const browser = { context, closed: false, startedAt: Date.now() };

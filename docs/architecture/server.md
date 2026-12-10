@@ -48,7 +48,7 @@ Server 位于 `apps/server`。[`src/app.ts`](../../apps/server/src/app.ts) 导�
 
 [`src/bilinovel/browser.ts`](../../apps/server/src/bilinovel/browser.ts) 管理实际网络访问。优先复用本地 CloakBrowser persistent context；创建或抓取失败后，会话转用 Scrapeless 远端浏览器，需要 `SCRAPELESS_TOKEN`。
 
-本地浏览器默认无头，使用 `CHROMIUM_USER_DIR` 保存 profile，运行 12 小时后在下次取用时重建。导航通过进程内锁控制间隔，默认基础间隔 15 秒并增加随机等待；识别限流后延长等待。失败会保存 `.screenshot/` 截图并按重试策略处理；重复失败 URL 和远端余额不足各有冷却缓存。
+本地浏览器默认无头，通过 `--window-size=1920,947` 设置窗口大小，页面视口随窗口大小变化。CloakBrowser 在启动时读取 `CLOAKBROWSER_LICENSE_KEY` 或其已保存的许可证。`CHROMIUM_USER_DIR` 用于保存 profile，浏览器运行 12 小时后在下次取用时重建。导航通过进程内锁控制间隔，默认基础间隔 15 秒并增加随机等待；识别限流后延长等待。失败会保存 `.screenshot/` 截图并按重试策略处理；重复失败 URL 和远端余额不足各有冷却缓存。
 
 会话的 `close()` 关闭远端资源，本地 persistent context 由进程级逻辑复用。此机制不提供跨进程的全局限流或任务排重。
 
