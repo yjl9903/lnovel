@@ -46,10 +46,10 @@ importers:
     dependencies:
       '@hono/node-server':
         specifier: 2.1.11
-        version: 2.1.11(hono@4.13.24)
+        version: 2.1.11(hono@5.0.0)
       '@hono/zod-validator':
         specifier: 0.9.1
-        version: 0.9.1(hono@4.13.24)(zod@4.6.5)
+        version: 0.9.1(hono@5.0.0)(zod@4.6.5)
       '@opentelemetry/api-logs':
         specifier: 0.223.0
         version: 0.223.0
@@ -87,8 +87,8 @@ importers:
         specifier: 0.0.6
         version: 0.0.6(patch_hash=03a2178c58377bd8b4db852d40213e5ba38ff8efd85361b3ed67282851aa3cd5)
       hono:
-        specifier: 4.13.24
-        version: 4.13.24
+        specifier: 5.0.0
+        version: 5.0.0
       lnovel:
         specifier: workspace:*
         version: link:../../packages/lnovel
@@ -125,7 +125,7 @@ importers:
         version: 5.3.0
       '@hono/node-server':
         specifier: 2.1.11
-        version: 2.1.11(hono@4.13.24)
+        version: 2.1.11(hono@5.0.0)
       '@hugeicons/core-free-icons':
         specifier: 4.3.5
         version: 4.3.5
@@ -163,8 +163,8 @@ importers:
         specifier: 2.1.1
         version: 2.1.1
       hono:
-        specifier: 4.13.24
-        version: 4.13.24
+        specifier: 5.0.0
+        version: 5.0.0
       parse5:
         specifier: 8.0.1
         version: 8.0.1
@@ -2551,6 +2551,10 @@ packages:
     resolution: {integrity: sha512-p981GJXImXdtToFBi2P9SiopUeDDqGiFYj/J29F0bNw9QiiTS/pyU5MwA2VhJCOdg0BD9rCamVrxVSv23PxPeg==}
     engines: {node: '>=16.9.0'}
 
+  hono@5.0.0:
+    resolution: {integrity: sha512-+EP4+PFiq78pifh+iQKBQFkavoP37i+ZAPaV1cVdU+fpBRe25Sp1M2pwZb01Ixt5d3GL5Hndtv9V9pGHgw7hxw==}
+    engines: {node: '>=22.12.0'}
+
   hookable@6.1.2:
     resolution: {integrity: sha512-+abwxtiEA52GCVIsQqut3S/uKTbUwYIp4Pe/vv+6py5XiXBCqMZHg6pA6Y5qhgLSEys0/cYuPbO0z1QFj5ZCmg==}
 
@@ -4462,9 +4466,13 @@ snapshots:
     dependencies:
       hono: 4.13.24
 
-  '@hono/zod-validator@0.9.1(hono@4.13.24)(zod@4.6.5)':
+  '@hono/node-server@2.1.11(hono@5.0.0)':
     dependencies:
-      hono: 4.13.24
+      hono: 5.0.0
+
+  '@hono/zod-validator@0.9.1(hono@5.0.0)(zod@4.6.5)':
+    dependencies:
+      hono: 5.0.0
       zod: 4.6.5
 
   '@hugeicons/core-free-icons@4.3.5': {}
@@ -5908,6 +5916,8 @@ snapshots:
       space-separated-tokens: 2.0.2
 
   hono@4.13.24: {}
+
+  hono@5.0.0: {}
 
   hookable@6.1.2: {}
 
