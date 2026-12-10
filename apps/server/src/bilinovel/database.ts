@@ -1,4 +1,4 @@
-import { and, asc, eq, ne } from 'drizzle-orm';
+import { and, asc, eq, inArray, ne } from 'drizzle-orm';
 
 import {
   type NovelPageResult,
@@ -22,6 +22,20 @@ export type NovelVolumeResult = NovelVolumePageResult & {
 };
 
 export type NovelChapterResult = NovelChapterPagesResult & { vid: number; fetchedAt: Date };
+
+export async function getNovelCovers(nids: number[]) {
+  const covers = new Map<number, string>();
+  if (nids.length) {
+    const rows = await database
+      .select({ nid: biliNovels.nid, cover: biliNovels.cover })
+      .from(biliNovels)
+      .where(inArray(biliNovels.nid, nids));
+    for (const { nid, cover } of rows) {
+      if (cover) covers.set(nid, cover);
+    }
+  }
+  return covers;
+}
 
 /**
  * 从数据库查询 novel 信息

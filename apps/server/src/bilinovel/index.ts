@@ -18,9 +18,10 @@ import { getFeedResponse } from '../rss';
 import { buildSite, getFeedURL } from '../utils';
 import { getFoloUserId, getFoloFeedId, getFoloShareURL, setFoloFeedId } from '../folo';
 
-import { logger, normalizeDescription, transformAuthor } from './utils';
+import { logger, normalizeDescription, transformAuthor, transformImgSrc } from './utils';
 import {
   engine,
+  getHome,
   getTop,
   getWenku,
   getGlobal,
@@ -32,6 +33,7 @@ import {
   updateNovelChapter
 } from './workflow';
 import {
+  getNovelCovers,
   getNovelFromDatabase,
   getNovelsFromDatabase,
   getNovelVolumeFromDatabase,
@@ -206,6 +208,26 @@ apiApp.get('/contexts', async (c: Context) => {
       contexts: data
     }
   });
+});
+
+apiApp.get('/home', async (c: Context) => {
+  const { sections } = await engine.run(getGlobal(c), getHome);
+  const origin = c.get('origin');
+  const missing = new Set(
+    sections.flatMap(({ items }) => items.filter((item) => !item.cover).map((item) => item.nid))
+  );
+  const covers = await getNovelCovers([...missing]);
+  const data = {
+    sections: sections.map((section) => ({
+      ...section,
+      items: section.items.map((item) => {
+        const cover = item.cover || covers.get(item.nid);
+        return { ...item, cover: cover && transformImgSrc(origin, cover) };
+      })
+    }))
+  };
+  c.header('Cache-Control', 'public, max-age=3600');
+  return c.json({ ok: true, provider: Provider.bilinovel, data });
 });
 
 apiApp.get('/wenku', async (c: Context) => {

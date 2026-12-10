@@ -12,6 +12,7 @@ Server 位于 `apps/server`。[`src/app.ts`](../../apps/server/src/app.ts) 导�
 | --- | --- |
 | `/health` | 返回服务健康响应，不发起抓取 |
 | `/api/bili/` | 返回 provider 信息 |
+| `/api/bili/home` | 原站首页书单，按展示顺序返回 `data.sections[]`，每栏包含 `id`、`title` 和 `items` |
 | `/api/bili/contexts` | 当前进程的工作流状态与进度 |
 | `/api/bili/wenku`、`/api/bili/top/:sort` | 分类筛选结果与排行榜 |
 | `/api/bili/novels` | 数据库中的小说列表 |
@@ -35,7 +36,8 @@ Server 位于 `apps/server`。[`src/app.ts`](../../apps/server/src/app.ts) 导�
 [`src/bilinovel/workflow.ts`](../../apps/server/src/bilinovel/workflow.ts) 使用 flomise engine 编排读取和写入：
 
 - `getNovel`、`getNovelVolume`、`getNovelChapter` 获取并解析页面，使用按业务 ID 标识的缓存。
-- `getTop`、`getWenku` 共用并发为 1 的队列，结果缓存一小时，读取后延迟排队更新相关小说。
+- `getHome`、`getTop`、`getWenku` 共用并发为 1 的列表抓取队列。首页缓存一小时。HTTP 路由用一次批量查询为缺图作品补充已入库封面，返回时转换图片地址，并设置一小时公开缓存。
+- `getTop`、`getWenku` 的结果缓存一小时，读取后延迟排队更新相关小说。
 - `updateNovel`、`updateNovelVolume`、`updateNovelChapter` 负责持久化和子任务调度；小说路由返回结果后也会触发后台更新。
 - 小说更新以 `done` 和 `fetchedAt` 决定是否跳过近期数据；这里的 `done` 表示抓取处理完成，不能直接解释成作品已完结。
 - 识别小说下架后标记 `isDeleted=true`、`done=true`，保留既有小说、卷和章节数据。

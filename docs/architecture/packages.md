@@ -2,10 +2,11 @@
 
 ## bilinovel
 
-`packages/bilinovel/src/index.ts` 导出 `novel.ts`、`top.ts`、`wenku.ts`、错误定义与类型。
+`packages/bilinovel/src/index.ts` 导出 `home.ts`、`novel.ts`、`top.ts`、`wenku.ts`、错误定义与类型。
 
 | 模块 | 当前职责 |
 | --- | --- |
+| `home.ts` | 解析首页轮播、榜单、精选和更新栏目，按小说 ID 关联封面，保留栏目内的原站顺序，跳过空栏目 |
 | `novel.ts` | 小说信息、卷目录、分页章节解析及下架识别 |
 | `top.ts` | 榜单筛选、标题和页面条目解析 |
 | `wenku.ts` | 分类筛选、枚举映射、标题和页面条目解析 |

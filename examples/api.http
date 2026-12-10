@@ -4,6 +4,12 @@ GET https://lnovel.animes.garden/health
 ### Get workflow contexts
 GET https://lnovel.animes.garden/api/bili/contexts
 
+### Get homepage recommendation sections
+GET https://lnovel.animes.garden/api/bili/home
+
+### Browse weekly recommendations
+GET https://lnovel.animes.garden/api/bili/wenku?sort=weekvote&page=1
+
 ### Get top novels
 GET https://lnovel.animes.garden/api/bili/top/weekvisit
 

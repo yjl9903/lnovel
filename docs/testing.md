@@ -6,8 +6,9 @@
 
 | 测试文件                                      | 验证内容                                                                                          | 隔离边界                                                       |
 | --------------------------------------------- | ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| `packages/bilinovel/test/home.test.ts` | 首页栏目、作品顺序、封面关联、去重及空首页错误 | 本地 HTML |
 | `packages/bilinovel/test/novel.test.ts`       | 小说、卷、分页章节、图片转换和下架识别                                                            | 从 `__assets__/` 读取 HTML，使用快照                           |
-| `apps/server/test/bilinovel.routes.test.ts`   | JSON 命名空间迁移、原 RSS/图片契约、筛选与 force、错误及超时                                      | 真实路由/中间件与 RSS 序列化，替换数据库/工作流/网络/Folo 边界 |
+| `apps/server/test/bilinovel.routes.test.ts`   | 首页栏目与封面补齐、JSON 命名空间迁移、原 RSS/图片契约、筛选与 force、错误及超时                                      | 真实路由/中间件与 RSS 序列化，替换数据库/工作流/网络/Folo 边界 |
 | `apps/server/test/bilinovel.database.test.ts` | 下架标记后保留已有小说与卷数据                                                                    | 临时 SQLite，运行真实迁移                                      |
 | `apps/web/test/gateway.test.ts`               | JSON 与保留资源分流、旧 JSON 路径交给页面、方法/请求体/取消、允许 RSS 抓取的 SEO 文件、SSR 请求头 | 注入 fetch handler                                             |
 | `apps/web/test/top.test.ts`                   | Query hydration、SSR 失败重试、实例隔离和响应解析                                                 | mock API 获取边界                                              |

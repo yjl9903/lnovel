@@ -9,6 +9,7 @@ import {
   BilinovelErrorCode,
   type BilinovelFetchTopFilter,
   type BilinovelFetchWenkuFilter,
+  fetchHomePage,
   fetchTopPage,
   fetchWenkuPage,
   fetchNovelPage,
@@ -31,7 +32,7 @@ import {
   updateNovelChapterToDatabase
 } from './database';
 
-// top 和 wenku 页使用的并发控制
+// 首页、榜单和文库列表共用抓取队列
 const indexLimit = newQueue(1);
 
 export const engine = createEngine();
@@ -727,6 +728,27 @@ export const updateNovelChapter = workflow('updateNovelChapter', { concurrency: 
           );
 
           throw new WorkflowException(`Failed updating novel chapter to database`, 500, error);
+        }
+      }
+    )
+  );
+
+export const getHome = workflow('getHome', {
+  concurrency: indexLimit,
+  cache: new LRUCache({ max: 1, ttl: 60 * 60 * 1000 })
+})
+  .global<Global>()
+  .input(() => 'home')
+  .hook('pre:exec', ensureSession)
+  .action(async (ctx) =>
+    runTask(
+      ctx.workflow.scope,
+      { workflow: ctx.workflow.scope, workflow_key: ctx.key },
+      async () => {
+        try {
+          return await fetchHomePage(ctx.global.session.fetch);
+        } finally {
+          await ctx.global.session.close();
         }
       }
     )

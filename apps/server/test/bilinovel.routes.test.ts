@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 // Keep route handlers, middleware, parsing and RSS serialization real; replace I/O boundaries.
 const io = vi.hoisted(() => ({
   run: vi.fn(),
+  covers: vi.fn(),
   novel: vi.fn(),
   novels: vi.fn(),
   volume: vi.fn(),
@@ -12,6 +13,7 @@ const io = vi.hoisted(() => ({
 }));
 vi.mock('../src/bilinovel/database', () => ({
   getNovelFromDatabase: io.novel,
+  getNovelCovers: io.covers,
   getNovelsFromDatabase: io.novels,
   getNovelVolumeFromDatabase: io.volume,
   getNovelChapterFromDatabase: io.chapter
@@ -27,6 +29,7 @@ vi.mock('../src/bilinovel/workflow', () => ({
   getGlobal: () => ({}),
   ...Object.fromEntries(
     [
+      'getHome',
       'getTop',
       'getWenku',
       'getNovel',
@@ -129,6 +132,44 @@ describe('API namespace and retained resources', () => {
     const old = await app.request(`${origin}${path}`);
     expect(old.status).toBe(404);
     expect(old.headers.has('location')).toBe(false);
+  });
+
+  it('serves homepage sections and fills missing covers with one database lookup', async () => {
+    io.covers.mockResolvedValue(new Map([[2, '/files/2.jpg']]));
+    io.run.mockResolvedValue({
+      sections: [
+        {
+          id: 'strong',
+          title: '强推榜',
+          items: [
+            { nid: 4, title: '作品四', cover: '/files/4.jpg' },
+            { nid: 2, title: '作品二' }
+          ]
+        }
+      ]
+    });
+    const response = await app.request(origin + '/api/bili/home');
+    expect(response.status).toBe(200);
+    expect(response.headers.get('cache-control')).toBe('public, max-age=3600');
+    expect(await response.json()).toEqual({
+      ok: true,
+      provider: 'bilinovel',
+      data: {
+        sections: [
+          {
+            id: 'strong',
+            title: '强推榜',
+            items: [
+              { nid: 4, title: '作品四', cover: origin + '/bili/files/4.jpg' },
+              { nid: 2, title: '作品二', cover: origin + '/bili/files/2.jpg' }
+            ]
+          }
+        ]
+      }
+    });
+    expect(io.run).toHaveBeenCalledTimes(1);
+    expect(io.run.mock.calls[0][1].scope).toBe('getHome');
+    expect(io.covers).toHaveBeenCalledWith([2]);
   });
 
   it('preserves force and filtering on the new JSON paths', async () => {

@@ -1,3 +1,5 @@
+export * from './home.js';
+
 export * from './novel.js';
 
 export * from './top.js';
