@@ -30,7 +30,7 @@ importers:
         specifier: ^4.23.15
         version: 4.23.15
       turbo:
-        specifier: ^2.11.13
+        specifier: ^2.11.14
         version: 2.11.14
       typescript:
         specifier: ^7.0.2
