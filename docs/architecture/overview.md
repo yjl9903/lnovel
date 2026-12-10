@@ -7,6 +7,7 @@
 | 目录 | 职责 | 当前边界 |
 | --- | --- | --- |
 | `apps/web` | 页面渲染、SSR 数据预取、状态与网关 | 服务端使用 `@lnovel/server`，浏览器访问同源 `/api/bili/*` |
+| [`apps/aidoku`](aidoku.md) | Aidoku 的 Rust/WASM 小说源 | 通过 HTTPS 使用现有 Server API，按章输出 Markdown |
 | `apps/server` | Hono API、RSS、抓取调度、浏览器、SQLite、Folo 和 cron | 通过 `bilinovel` 解析页面；拥有抓取与持久化副作用 |
 | `packages/bilinovel` | 小说、卷、章节、排行榜与分类页解析 | 调用注入的 HTML 获取函数，不启动浏览器、不连接数据库 |
 | `packages/lnovel` | 库和 CLI 入口 | 当前库仅导出占位值，业务 CLI action 尚未实现 |

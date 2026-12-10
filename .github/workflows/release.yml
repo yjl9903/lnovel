@@ -29,9 +29,39 @@ jobs:
       - name: Build packages
         run: pnpm build
 
+      - name: Install Aidoku build tools
+        run: |
+          rustup target add wasm32-unknown-unknown
+          cargo install --locked --git https://github.com/Aidoku/aidoku-rs --rev ae6485e3c14ecd1fd5497d170eae884c68d04a87 aidoku-cli
+
+      - name: Package and verify Aidoku source
+        working-directory: apps/aidoku
+        run: |
+          aidoku package
+          aidoku verify package.aix
+          output="$RUNNER_TEMP/aidoku"
+          aidoku build package.aix --name lnovel --output "$output"
+          jq -ec --arg repo "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" --arg tag "$GITHUB_REF_NAME" '
+            select(.sources | length == 1) |
+            ($repo + "/releases/download/" + ($tag | @uri) + "/") as $base |
+            .sources[] |= (
+              .downloadURL |= ($base + split("/")[-1]) |
+              .iconURL |= ($base + split("/")[-1])
+            )
+          ' "$output/index.json" > "$output/aidoku.json"
+
       - name: Publish packages
         run: pnpm -r publish --access public --provenance --no-git-checks --registry https://registry.npmjs.org
 
-      - run: npx changelogithub
+      - name: Create GitHub release
+        run: npx changelogithub --to "$GITHUB_REF_NAME"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload Aidoku release assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          output="$RUNNER_TEMP/aidoku"
+          gh release upload "$GITHUB_REF_NAME" --clobber \
+            "$output"/sources/*.aix "$output"/icons/*.png "$output/aidoku.json"

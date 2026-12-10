@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | [模块与数据流](architecture/overview.md) | workspace 职责、依赖方向、状态边界 | `apps/`、`packages/` |
 | [Web](architecture/web.md) | 网关、SSR、Query/Store、SEO | `apps/web/src/` |
+| [Aidoku 小说源](architecture/aidoku.md) | 安装、首页推荐、分页书单、书库搜索、分卷阅读和 WASM 构建测试 | `apps/aidoku/` |
 | [Server](architecture/server.md) | API、RSS、工作流、浏览器、数据库与 cron | `apps/server/src/` |
 | [解析包与 CLI](architecture/packages.md) | HTML 解析契约和当前入口限制 | `packages/` |
 

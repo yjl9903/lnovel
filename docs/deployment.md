@@ -16,6 +16,8 @@ Web 将 `@lnovel/server` 保留为外部 workspace 依赖。部署需要 workspa
 
 npm 上两个包的 Trusted Publisher 均需授权 GitHub 仓库 `yjl9903/lnovel` 的工作流文件 `release.yml` 直接发布。工作流通过 `id-token: write` 获取 OIDC 身份。[npm Trusted Publishing 配置说明](https://docs.npmjs.com/trusted-publishers/)
 
+同一次发布会将 Aidoku 源列表、WASM 安装包和图标上传至 GitHub Release。固定订阅地址及源版本更新方法见 [Aidoku 分发说明](architecture/aidoku.md#通过-github-release-分发)。
+
 ## Docker 与 Fly
 
 在仓库根目录构建：

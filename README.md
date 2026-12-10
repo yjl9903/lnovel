@@ -30,6 +30,12 @@
 
 你也可以使用对应的 JSON API 接口, 见 [请求示例](./examples/api.http).
 
+### 安装 Aidoku 源
+
+在 Aidoku 的「设置 → 源列表」中添加以下地址，然后到「浏览」中安装 **lnovel**。
+
+`https://github.com/yjl9903/lnovel/releases/latest/download/aidoku.json`
+
 ## 感谢
 
 + [轻小说文库](https://www.wenku8.net/)
