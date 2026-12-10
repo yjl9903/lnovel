@@ -32,7 +32,7 @@ bili volume <nid> <vid>
 bili chapter <nid> <cid>
 ```
 
-根目录 `pnpm lnovel --help` 可用于查看命令定义，但不能据此宣称下载或 EPUB 导出已经实现。manifest 中的 EPUB 依赖也不构成功能完成的证据。
+CLI 使用 breadc 的 `bili` 命令组和中文帮助。根目录运行 `pnpm lnovel bili --help` 可查看上述子命令。参数校验失败时，入口将诊断写入 stderr，退出码为 1。
 
 Server 自身 CLI 的 `start` 有运行实现；其 `bili novel`、`bili volume` 和 `bili chapter` 同样仍是空 action。
 

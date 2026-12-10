@@ -1,8 +1,10 @@
 import 'dotenv/config';
 
+import { z } from 'zod';
 import { breadc } from 'breadc';
 
 import { description, version } from '../package.json';
+
 import {
   initializeLogging,
   createLogger,
@@ -13,8 +15,6 @@ import {
 initializeLogging({ serviceName: 'lnovel-server' });
 installProcessHandlers();
 
-const { createApp, startCron, startServer } = await import('./index');
-
 const logger = createLogger('cli');
 
 const app = breadc('lnovel-server', { description, version })
@@ -24,23 +24,23 @@ const app = breadc('lnovel-server', { description, version })
 app
   .command('start', 'Start lnovel server')
   .alias('')
-  .option('--host <ip>', 'Listen host')
-  .option('--port <port>', 'Listen port')
+  .option('--host <ip>', 'Listen host', { default: process.env.HOST })
+  .option('--port <port>', 'Listen port', {
+    default: process.env.PORT || '3000',
+    cast: z.coerce.number().int().min(0).max(65535)
+  })
   .option('--cron', 'Start cron job')
-  .action(async (options) => {
-    const host = options.host || process.env.HOST;
-    const port = options.port || process.env.PORT;
-
+  .action(async ({ host, port, cron }) => {
+    const { createApp, startCron, startServer } = await import('./index');
     const app = createApp();
-    options.cron && (await startCron());
+    if (cron) await startCron();
     await startServer(app, { host, port });
   });
 
-app.command('bili novel <nid>').action(async (nid: string) => {});
-
-app.command('bili volume <nid> <vid>').action(async (nid: string, vid: string) => {});
-
-app.command('bili chapter <nid> <cid>').action(async (nid: string, cid: string) => {});
+const bili = app.group('bili');
+bili.command('novel <nid>').action(() => {});
+bili.command('volume <nid> <vid>').action(() => {});
+bili.command('chapter <nid> <cid>').action(() => {});
 
 await app.run(process.argv.slice(2)).catch(async (error) => {
   logger.error('Command failed', { event: 'cli.failed' }, error);

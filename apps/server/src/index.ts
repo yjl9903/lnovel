@@ -13,7 +13,7 @@ export interface ListenOptions {
 
 export function startServer(app: ReturnType<typeof createServerApp>, options: ListenOptions) {
   const host = options.host ?? '0.0.0.0';
-  const port = options.port ? +options.port : 3000;
+  const port = options.port === '' ? 3000 : Number(options.port ?? 3000);
 
   const server = serve(
     {
@@ -33,6 +33,7 @@ export function startServer(app: ReturnType<typeof createServerApp>, options: Li
   const removeHook = addShutdownHook(
     () => new Promise<void>((resolve) => server.close(() => resolve()))
   );
+
   return new Promise<void>((res) => {
     server.addListener('close', () => {
       removeHook();

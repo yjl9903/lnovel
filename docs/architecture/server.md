@@ -2,6 +2,8 @@
 
 Server 位于 `apps/server`。[`src/app.ts`](../../apps/server/src/app.ts) 导出 `createApp` 和 `startCron`；[`src/index.ts`](../../apps/server/src/index.ts) 提供独立 HTTP 启动函数。Web 使用同一 app 工厂进行内存调用。
 
+独立 Server CLI 在 breadc 的 `start` 命令中加载服务。查看帮助、版本或 `bili` 子命令时无需打开数据库。
+
 ## HTTP 与 RSS
 
 路由集中在 [`src/bilinovel/index.ts`](../../apps/server/src/bilinovel/index.ts)，JSON 子应用挂载于 `/api/bili/`，RSS 与图片子应用保留在 `/bili/`。两个子应用通过共同初始化函数复用超时、缓存、ETag 和错误处理，请求日志由外层 app 统一记录。
