@@ -44,7 +44,7 @@
     "typecheck": "tsc --noEmit --jsx preserve"
   },
   "dependencies": {
-    "@clack/prompts": "^1.7.0",
+    "@clack/prompts": "^1.9.0",
     "@epubook/core": "^0.0.11",
     "bilinovel": "workspace:*",
     "breadc": "1.0.0-beta.23",
