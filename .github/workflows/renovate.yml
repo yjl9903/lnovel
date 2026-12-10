@@ -2,14 +2,10 @@ name: Renovate
 
 on:
   push:
-    branches:
-      - main
-      - deps
+    branches: [main, deps]
   pull_request:
-    branches:
-      - main
-    types:
-      - closed
+    branches: [main]
+    types: [closed]
 
 permissions:
   contents: write

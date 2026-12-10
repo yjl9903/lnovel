@@ -20,7 +20,7 @@
 
 ## 开发与验证
 
-- 使用 `package.json` 声明的 Node.js 范围和固定 pnpm 版本；本地、CI、镜像的具体版本见 [开发说明](docs/development.md)。
+- 遵循 `package.json` 声明的版本范围，使用 `mise.toml` 固定的 Node.js 和 pnpm；本地、CI、镜像的具体版本见 [开发说明](docs/development.md)。
 - 根目录常用命令：`pnpm install --frozen-lockfile`、`pnpm web:dev`、`pnpm build`、`pnpm typecheck`、`pnpm test:ci`。
 - `pnpm web:dev` 先构建依赖，再启动页面开发服务；修改 Server 或业务包后重新运行。生产入口为 `pnpm web:start`。
 - 遵循仓库 TypeScript strict、ESM 和 Prettier 配置：两空格缩进、分号、单引号、100 列、不保留尾逗号。

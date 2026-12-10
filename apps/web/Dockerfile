@@ -25,15 +25,16 @@ RUN apt-get update -qq && \
     apt-get install --no-install-recommends -y build-essential node-gyp pkg-config python-is-python3 git
 
 # Install node modules
-COPY --link package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json .node-version ./
+COPY --link package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json mise.toml ./
 COPY --link patches ./patches
 COPY ./apps/server/package.json ./apps/server/
 COPY ./apps/web/package.json ./apps/web/
 COPY ./packages/lnovel/package.json ./packages/lnovel/
 COPY ./packages/bilinovel/package.json ./packages/bilinovel/
 
-# Install the package manager version declared by the workspace root.
-RUN npm install -g $(node -p "require('./package.json').packageManager")
+# Use the same pnpm pin as local development and CI.
+RUN PNPM_VERSION=$(sed -n 's/^pnpm = "\([0-9.]*\)"$/\1/p' mise.toml) && \
+    test -n "$PNPM_VERSION" && npm install -g "pnpm@$PNPM_VERSION"
 
 RUN pnpm install --frozen-lockfile
 

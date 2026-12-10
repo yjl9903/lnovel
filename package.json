@@ -8,30 +8,35 @@
     "dev": "pnpm web:dev",
     "format": "prettier --write '**/*.{ts,tsx,js,mjs}'",
     "lnovel": "tsx packages/lnovel/src/cli.ts",
-    "release": "bumpp package.json apps/*/package.json packages/*/package.json --commit --push --tag && pnpm -r publish --access public",
+    "release": "bumpp package.json apps/*/package.json packages/*/package.json --commit --push --tag",
     "server:dev": "tsx apps/server/src/cli.ts",
     "server:start": "node apps/server/cli.mjs",
     "test:ci": "turbo run test:ci",
     "typecheck": "turbo run typecheck",
     "preversion": "turbo run test:ci",
-    "postversion": "turbo run build",
     "web:dev": "turbo run build --filter=@lnovel/web^... && pnpm --filter @lnovel/web dev",
     "web:start": "node apps/web/cli.mjs"
   },
   "devDependencies": {
     "@types/jsdom": "^30.0.0",
-    "@types/node": "^24.13.3",
+    "@types/node": "^26.6.6",
     "bumpp": "latest",
-    "prettier": "^3.9.6",
-    "tsdown": "^0.23.0",
-    "tsx": "^4.23.13",
-    "turbo": "^2.10.12",
+    "prettier": "^3.10.1",
+    "tsdown": "^0.23.7",
+    "tsx": "^4.23.15",
+    "turbo": "^2.11.13",
     "typescript": "^7.0.2",
-    "vite": "^8.2.2",
-    "vitest": "^5.0.0"
+    "vite": "8.3.8",
+    "vitest": "^5.1.1"
   },
-  "packageManager": "pnpm@12.3.4",
   "engines": {
     "node": ">=v24.0.0"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^12.23.0",
+      "onFail": "ignore"
+    }
   }
 }

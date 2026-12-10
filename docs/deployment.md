@@ -10,6 +10,12 @@ Web 将 `@lnovel/server` 保留为外部 workspace 依赖。部署需要 workspa
 
 构建关闭预渲染，不运行数据库迁移、抓取和 cron。运行时导入 Server 会连接 SQLite 并迁移；确保数据库父目录可写且使用独立或已备份的数据文件。
 
+## npm 包发布
+
+`pnpm release` 使用 bumpp 同步根目录、`apps/*` 和 `packages/*` 的版本，提交并推送版本标签。匹配 `v*` 的标签触发 GitHub Actions 的 `release.yml`，工作流用 mise 安装工具，冻结安装依赖并构建，再公开发布 `bilinovel` 和 `lnovel`，附带 provenance，最后生成 GitHub Release。根项目和两个应用均为 private。
+
+npm 上两个包的 Trusted Publisher 均需授权 GitHub 仓库 `yjl9903/lnovel` 的工作流文件 `release.yml` 直接发布。工作流通过 `id-token: write` 获取 OIDC 身份。[npm Trusted Publishing 配置说明](https://docs.npmjs.com/trusted-publishers/)
+
 ## Docker 与 Fly
 
 在仓库根目录构建：
@@ -18,7 +24,7 @@ Web 将 `@lnovel/server` 保留为外部 workspace 依赖。部署需要 workspa
 docker build --platform linux/amd64 -f apps/web/Dockerfile -t lnovel-web .
 ```
 
-Docker 按阶段设置环境：公共 `base` 阶段不设置 `NODE_ENV`；`build` 阶段设置 `CI=true`，从根 `package.json#packageManager` 安装 pnpm，并用 `pnpm install --frozen-lockfile` 安装完整依赖。仅构建命令使用 `NODE_ENV=production pnpm run build`，随后通过 `pnpm prune --prod` 明确裁剪开发依赖。最终运行阶段统一设置 `NODE_ENV=production`，不继承 `build` 阶段的 `CI`。
+Docker 按阶段设置环境：公共 `base` 阶段不设置 `NODE_ENV`；`build` 阶段设置 `CI=true`，读取根 `mise.toml` 固定的 pnpm 版本并通过 npm 安装，并用 `pnpm install --frozen-lockfile` 安装完整依赖。仅构建命令使用 `NODE_ENV=production pnpm run build`，随后通过 `pnpm prune --prod` 明确裁剪开发依赖。最终运行阶段统一设置 `NODE_ENV=production`，不继承 `build` 阶段的 `CI`。
 
 镜像安装 Chromium 系统依赖并下载 CloakBrowser 二进制。默认配置：
 

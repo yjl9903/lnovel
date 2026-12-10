@@ -32,7 +32,7 @@ pnpm typecheck
 pnpm test:ci
 ```
 
-CI 当前显式执行安装、构建和 `test:ci`；类型检查由 Turbo 的测试依赖触发。完整检查成功后，无新改动或未解决疑点时无需重复运行。
+CI 使用 mise 设置 Node.js 和 pnpm，以 `mise.toml` 和 `pnpm-lock.yaml` 作为 pnpm store 缓存键的输入，执行冻结安装、构建和 `test:ci`。类型检查由 Turbo 的测试依赖触发。根 `mise.toml` 和 `tsconfig.json` 参与 Turbo 任务缓存，workspace 的 TSX、HTML fixture 和快照也包含在默认输入中。完整检查成功后，无新改动或未解决疑点时无需重复运行。
 
 已有最新构建产物时，可按改动范围执行：
 
