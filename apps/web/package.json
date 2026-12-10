@@ -31,7 +31,7 @@
     "@epubook/bundler": "0.0.12-beta.4",
     "@epubook/core": "0.0.12-beta.4",
     "@epubook/xml": "0.0.12-beta.4",
-    "@fontsource-variable/ibm-plex-sans": "5.3.0",
+    "@fontsource-variable/ibm-plex-sans": "5.3.1",
     "@hono/node-server": "2.1.11",
     "@hugeicons/core-free-icons": "4.3.5",
     "@hugeicons/react": "1.1.10",
