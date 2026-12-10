@@ -21,7 +21,7 @@
     "@types/jsdom": "^30.0.0",
     "@types/node": "^26.6.11",
     "bumpp": "latest",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "tsdown": "^0.23.7",
     "tsx": "^4.23.15",
     "turbo": "^2.11.13",

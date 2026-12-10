@@ -21,7 +21,7 @@ importers:
         specifier: latest
         version: 12.3.0
       prettier:
-        specifier: ^3.10.1
+        specifier: ^3.10.2
         version: 3.10.2
       tsdown:
         specifier: ^0.23.7
