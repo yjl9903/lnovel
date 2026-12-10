@@ -7,7 +7,7 @@ ARG APP_HOST=lnovel.animes.garden
 ARG FOLLOW_USER_ID=41508082357911552
 
 # Base Image
-FROM platformatic/node-caged:26.3.1-slim AS base
+FROM platformatic/node-caged:26.13.1-slim AS base
 
 LABEL fly_launch_runtime="Node.js"
 
@@ -62,13 +62,12 @@ ARG FOLLOW_USER_ID=41508082357911552
 ENV HOST=${HOST} PORT=${PORT} APP_HOST=${APP_HOST} \
     FOLLOW_USER_ID=${FOLLOW_USER_ID} \
     DATABASE_FILE=/data/sqlite.db \
-    CLOAKBROWSER_CACHE_DIR=/cloakbrowser \
+    CLOAKBROWSER_CACHE_DIR=/data/cloakbrowser \
     CHROMIUM_USER_DIR=/data/profile
 
-# 安装 Chromium 所需的系统依赖并预下载 CloakBrowser 二进制
+# 安装 Chromium 所需的系统依赖，浏览器二进制由运行时下载
 RUN apt-get update && \
     npx playwright-core install-deps chromium && \
-    npx cloakbrowser install && \
     rm -rf /var/lib/apt/lists/*
 
 # Start the server by default, this can be overwritten at runtime
