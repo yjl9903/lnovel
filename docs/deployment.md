@@ -28,7 +28,7 @@ docker build --platform linux/amd64 -f apps/web/Dockerfile -t lnovel-web .
 
 Docker 按阶段设置环境：公共 `base` 阶段不设置 `NODE_ENV`；`build` 阶段设置 `CI=true`，读取根 `mise.toml` 固定的 pnpm 版本并通过 npm 安装，并用 `pnpm install --frozen-lockfile` 安装完整依赖。仅构建命令使用 `NODE_ENV=production pnpm run build`，随后通过 `pnpm prune --prod` 明确裁剪开发依赖。最终运行阶段统一设置 `NODE_ENV=production`，不继承 `build` 阶段的 `CI`。
 
-镜像安装 Chromium 系统依赖并下载 CloakBrowser 二进制。默认配置：
+镜像构建时安装 Chromium 系统依赖。CloakBrowser 0.8.0 在运行时使用 `CLOAKBROWSER_LICENSE_KEY` 下载并启动浏览器，二进制保存在 `/data` 挂载卷中。升级前为运行环境配置许可证，否则本地浏览器启动失败，会话会尝试使用 Scrapeless。默认配置：
 
 | 项目 | 当前值 |
 | --- | --- |
@@ -36,16 +36,17 @@ Docker 按阶段设置环境：公共 `base` 阶段不设置 `NODE_ENV`；`build
 | HTTP 端口 | `3000` |
 | 数据库 | `/data/sqlite.db` |
 | 浏览器 profile | `/data/profile` |
-| 浏览器二进制缓存 | `/cloakbrowser` |
+| 浏览器二进制缓存 | `/data/cloakbrowser` |
 | cron | 未启用 |
 
-可用本地专用卷启动镜像验收：
+在当前 shell 设置 `CLOAKBROWSER_LICENSE_KEY` 后，可先在本地专用卷准备二进制，再启动镜像验收。空缓存首次抓取时，下载可能超过页面创建的等待时间。
 
 ```sh
-docker run --rm -p 127.0.0.1:3000:3000 -v lnovel-dev-data:/data lnovel-web
+docker run --rm -e CLOAKBROWSER_LICENSE_KEY -v lnovel-dev-data:/data lnovel-web apps/server/node_modules/.bin/cloakbrowser install
+docker run --rm -e CLOAKBROWSER_LICENSE_KEY -p 127.0.0.1:3000:3000 -v lnovel-dev-data:/data lnovel-web
 ```
 
-验收镜像并保留先前镜像引用后，从根目录部署：
+Fly 部署前用 `fly secrets import --stage --config apps/web/fly.toml` 从标准输入导入 `CLOAKBROWSER_LICENSE_KEY=…`。验收镜像并保留先前镜像引用后，从根目录部署：
 
 ```sh
 fly deploy --config apps/web/fly.toml
@@ -72,7 +73,7 @@ fly deploy --config apps/web/fly.toml
 | --- | --- |
 | 修改 Server 后页面仍表现为旧逻辑 | Web dev 使用已构建依赖；停止并重新运行 `pnpm web:dev` |
 | 启动出现数据库或迁移错误 | 检查 `DATABASE_FILE` 的绝对路径、目录权限、`apps/server/drizzle/` 是否随产物部署 |
-| 本地浏览器无法启动 | 检查浏览器准备命令、系统依赖、profile 目录；相关日志来自 `browser.ts` |
+| 本地浏览器无法启动 | 检查许可证、浏览器准备命令、系统依赖和缓存及 profile 目录权限；相关日志来自 `browser.ts` |
 | 本地失败后远端连接失败 | 检查 `SCRAPELESS_TOKEN` 与远端余额；余额不足会触发冷却 |
 | 请求超时、首页只有加载占位 | 检查 Server 请求 ID、工作流 `/api/bili/contexts` 和浏览器日志；SSR 预取失败会交给客户端重试 |
 | `/health` 正常但业务失败 | 健康检查不抓取外站，需单独核对抓取、数据和代理图片链路 |
