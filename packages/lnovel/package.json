@@ -1,6 +1,6 @@
 {
   "name": "lnovel",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "description": "从哔哩轻小说、轻小说文库等站点抓取书籍, 提供轻小说开放接口和 RSS 订阅",
   "keywords": [
     "cli",

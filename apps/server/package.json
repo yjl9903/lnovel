@@ -1,6 +1,6 @@
 {
   "name": "@lnovel/server",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "private": true,
   "description": "lnovel api server",
   "keywords": [
