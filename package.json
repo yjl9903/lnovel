@@ -19,7 +19,7 @@
   },
   "devDependencies": {
     "@types/jsdom": "^30.0.0",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "bumpp": "latest",
     "prettier": "^3.10.2",
     "tsdown": "^0.23.9",
