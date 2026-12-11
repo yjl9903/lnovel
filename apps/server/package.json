@@ -61,7 +61,7 @@
     "drizzle-sqlite": "^0.1.0",
     "feed": "6.0.0",
     "flomise": "0.0.6",
-    "hono": "5.0.0",
+    "hono": "5.0.1",
     "lnovel": "workspace:*",
     "lru-cache": "11.5.4",
     "playwright-core": "1.65.2",
