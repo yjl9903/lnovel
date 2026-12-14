@@ -70,7 +70,7 @@ importers:
         version: 1.0.0-beta.23
       cloakbrowser:
         specifier: 0.8.0
-        version: 0.8.0(playwright-core@1.65.2)
+        version: 0.8.0(playwright-core@1.66.0)
       croner:
         specifier: 11.1.0
         version: 11.1.0
@@ -96,8 +96,8 @@ importers:
         specifier: 11.6.0
         version: 11.6.0
       playwright-core:
-        specifier: 1.65.2
-        version: 1.65.2
+        specifier: 1.66.0
+        version: 1.66.0
       zod:
         specifier: 4.6.5
         version: 4.6.5
@@ -3033,8 +3033,8 @@ packages:
     resolution: {integrity: sha512-nDywThFk1i4BQK4twPQ6TA4RT8bDY96yeuCVBWL3ePARCiEKDRSrNGbFIgUJpLp+XeIR65v8ra7WuJOFUBtkMA==}
     engines: {node: '>=8'}
 
-  playwright-core@1.65.2:
-    resolution: {integrity: sha512-aHu9F46Mx5ha9iiB+VLZMUUtex3PBw4am9MHptc0IXaJhz++6YXsH96eEyThwCwMkIUiB8TdZcwXqnb3xKDzmA==}
+  playwright-core@1.66.0:
+    resolution: {integrity: sha512-VjAtmvoI0E5oNYeas7l4sVNybr2Q0fW67YLQGdXQgYvG4YV2DivtSDRaKnVuJuRYhqE6lBs/Mbq7B0FELupSjA==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -5276,11 +5276,11 @@ snapshots:
 
   cli-spinners@2.9.2: {}
 
-  cloakbrowser@0.8.0(playwright-core@1.65.2):
+  cloakbrowser@0.8.0(playwright-core@1.66.0):
     dependencies:
       tar: 8.1.6
     optionalDependencies:
-      playwright-core: 1.65.2
+      playwright-core: 1.66.0
 
   clsx@2.1.1: {}
 
@@ -6203,7 +6203,7 @@ snapshots:
     dependencies:
       find-up: 3.0.0
 
-  playwright-core@1.65.2: {}
+  playwright-core@1.66.0: {}
 
   postcss-selector-parser@7.1.6:
     dependencies:
