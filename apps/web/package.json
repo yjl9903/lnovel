@@ -34,7 +34,7 @@
     "@fontsource-variable/ibm-plex-sans": "5.3.1",
     "@hono/node-server": "2.1.11",
     "@hugeicons/core-free-icons": "4.3.5",
-    "@hugeicons/react": "1.1.10",
+    "@hugeicons/react": "1.1.11",
     "@lnovel/server": "workspace:*",
     "@tanstack/react-query": "5.108.7",
     "@tanstack/react-router": "1.170.41",
