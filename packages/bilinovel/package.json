@@ -41,7 +41,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "jsdom": "^31.0.1"
+    "jsdom": "^31.2.0"
   },
   "engines": {
     "node": ">=v24.0.0"
