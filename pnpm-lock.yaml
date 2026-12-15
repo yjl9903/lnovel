@@ -69,8 +69,8 @@ importers:
         specifier: 1.0.0-beta.23
         version: 1.0.0-beta.23
       cloakbrowser:
-        specifier: 0.8.0
-        version: 0.8.0(playwright-core@1.66.0)
+        specifier: 0.8.1
+        version: 0.8.1(playwright-core@1.66.0)
       croner:
         specifier: 11.1.0
         version: 11.1.0
@@ -1943,8 +1943,8 @@ packages:
     resolution: {integrity: sha512-ywqV+5MmyL4E7ybXgKys4DugZbX0FC6LnwrhjuykIjnK9k8OQacQ7axGKnjDXWNhns0xot3bZI5h55H8yo9cJg==}
     engines: {node: '>=6'}
 
-  cloakbrowser@0.8.0:
-    resolution: {integrity: sha512-1wb8VMReQm9VLOFR4uBOkpQAYcza4k/t1LZjKHk4+Eo4MdDfcR4laYzG4OpNwHp7duJnCRVr/QS3Ka+ubY1UJg==}
+  cloakbrowser@0.8.1:
+    resolution: {integrity: sha512-zf0k+hbQpeU6LAwh8TkXX3VArnvpXvf6vhNKVKNTDx0gMfI39x3H6Y/N0LnHwOWG5BGK6bg0kkJJbbKcj8CK3Q==}
     engines: {node: '>=22.12.0'}
     hasBin: true
     peerDependencies:
@@ -5226,7 +5226,7 @@ snapshots:
 
   cli-spinners@2.9.2: {}
 
-  cloakbrowser@0.8.0(playwright-core@1.66.0):
+  cloakbrowser@0.8.1(playwright-core@1.66.0):
     dependencies:
       tar: 8.1.6
     optionalDependencies:
