@@ -47,7 +47,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@hono/node-server": "2.1.11",
+    "@hono/node-server": "2.1.13",
     "@hono/zod-validator": "0.9.1",
     "@opentelemetry/api-logs": "0.223.0",
     "@opentelemetry/core": "2.12.1",
@@ -61,7 +61,7 @@
     "drizzle-sqlite": "^0.1.0",
     "feed": "6.0.0",
     "flomise": "0.0.6",
-    "hono": "5.0.2",
+    "hono": "5.0.3",
     "lnovel": "workspace:*",
     "lru-cache": "11.6.0",
     "playwright-core": "1.66.0",
