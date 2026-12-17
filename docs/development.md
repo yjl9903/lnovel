@@ -4,7 +4,7 @@
 
 ## 环境与安装
 
-本地、GitHub CI 和 Release 都使用 `mise.toml` 固定的 Node.js 26.15.0 和 pnpm 12.23.0。根 `package.json` 的 `engines.node` 声明 Node.js >=24，`devEngines.packageManager` 声明兼容的 pnpm 范围。升级时同步检查这两个文件。Docker 的 Node.js 由 `platformatic/node-caged:26.3.1-slim` 镜像提供，pnpm 版本取自同一份 `mise.toml`。
+本地、GitHub CI 和 Release 都使用 `mise.toml` 固定的 Node.js 26.15.0 和 pnpm 12.23.0。根 `package.json` 的 `engines.node` 声明 Node.js >=24，`devEngines.packageManager` 声明兼容的 pnpm 范围。升级时同步检查这两个文件。Docker 的 Node.js 由 `apps/web/Dockerfile` 中固定的 `platformatic/node-caged` 镜像提供，pnpm 版本取自同一份 `mise.toml`。
 
 已安装并激活 mise 的开发环境，在根目录执行：
 
@@ -15,13 +15,13 @@ pnpm install --frozen-lockfile
 
 未激活 mise 的 shell 可通过 `mise exec -- pnpm <命令>` 使用项目版本。依赖安装使用仓库的 `pnpm-workspace.yaml`，其中声明了允许构建的包、hoist 配置、flomise 补丁和 EPUB beta 包的版本年龄例外。
 
-首次需要本地抓取时准备浏览器二进制：
+从 CloakBrowser 0.5.x 升级或首次使用本地抓取时，先在当前 shell 设置 `CLOAKBROWSER_LICENSE_KEY`，或在交互终端运行 `pnpm --filter @lnovel/server exec cloakbrowser login` 保存许可证，然后准备浏览器二进制：
 
 ```sh
 pnpm --filter @lnovel/server browser:prepare
 ```
 
-此命令下载 CloakBrowser，不是普通离线测试的前置条件。Linux 运行所需系统依赖可对照 `apps/web/Dockerfile`。
+`browser:prepare` 直接调用 CloakBrowser CLI，需通过当前进程环境或同一缓存目录中的已保存许可证获取密钥。Web 和 Server 运行时也可从各自加载的 `.env` 读取 `CLOAKBROWSER_LICENSE_KEY`。离线测试无需准备二进制。Linux 运行所需系统依赖可对照 `apps/web/Dockerfile`。
 
 ## 本地启动
 
@@ -75,7 +75,8 @@ CHROMIUM_USER_DIR=/absolute/path/to/lnovel-profile
 | `DATABASE_FILE` | 工作目录下 `lnovel.db` | SQLite 数据文件 |
 | `CHROMIUM_USER_DIR` | 工作目录下 `.profile` | 本地浏览器 profile |
 | `CLOAKBROWSER_HEADLESS` | 无头；设为字符串 `false` 时有头 | 本地浏览器调试 |
-| `CLOAKBROWSER_CACHE_DIR` | 交由 CloakBrowser 管理；镜像设为 `/cloakbrowser` | 浏览器二进制缓存 |
+| `CLOAKBROWSER_CACHE_DIR` | 交由 CloakBrowser 管理；镜像设为 `/data/cloakbrowser` | 浏览器二进制缓存 |
+| `CLOAKBROWSER_LICENSE_KEY` | 使用 CloakBrowser 已保存的许可证；无有效许可证时本地浏览器无法启动 | 本地浏览器下载和启动 |
 | `SCRAPELESS_TOKEN` | 无 token 时远端连接失败 | 本地失败后的远端浏览器回退 |
 | `APP_HOST` | `lnovel.animes.garden` | cron 内部请求的主机名，不含协议；不控制 Web SEO |
 | `FOLLOW_USER_ID` | 跳过 Folo feed ID 查询与保存 | Folo 映射和 RSS challenge |
