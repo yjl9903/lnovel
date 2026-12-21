@@ -23,6 +23,8 @@
 4. 工作流使用浏览器会话取得 HTML，交给 `bilinovel` 解析，再由 Server 更新小说、卷、章节数据。
 5. RSS 路由将业务数据转成 XML；开启 Folo 配置时查询和保存 feed ID 映射。
 
+Web 网关复用 `@lnovel/server/logging` 导出的 Hono `requestLogging` 中间件。两个 workspace 的直接 `hono` 依赖须使用同一版本，以保持中间件类型兼容。
+
 ## 状态与生命周期
 
 - Web 的 Hono API 容器在服务端进程内共享；QueryClient 每个 router 实例新建，页面 Store 每个页面实例新建。
